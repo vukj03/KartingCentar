@@ -3,29 +3,29 @@ echo ======================================
 echo Laravel PWA Projekat - Pokretanje...
 echo ======================================
 
-REM Pokretanje Composer install (ako treba)
+REM Instalacija PHP paketa
 echo Instalacija PHP paketa...
-composer install
+call composer install
 
-REM Migracije i seederi
+REM Pokretanje migracija i seedera
 echo Pokretanje migracija...
-php artisan migrate:fresh --seed --force
+call php artisan migrate:fresh --seed --force
 
-REM Storage link
+REM Pravljenje symbolic link-a za storage
 echo Pravljenje symbolic link-a za storage...
-php artisan storage:link
+call php artisan storage:link
 
 REM Instalacija NodeJS paketa
 echo Instalacija NPM paketa...
-npm install
+call npm install
 
-REM Pokretanje Vite build sistema
+REM Pokretanje frontend build-a (otvara se u posebnom prozoru)
 echo Pokretanje frontend build-a...
-start npm run dev
+start cmd /k "npm run dev"
 
-REM Pokretanje Laravel development servera
+REM Pokretanje Laravel servera (otvara se u posebnom prozoru)
 echo Pokretanje Laravel servera...
-start php artisan serve
+start cmd /k "php artisan serve"
 
 echo ======================================
 echo Sve je pokrenuto! Otvori browser na: http://127.0.0.1:8000
